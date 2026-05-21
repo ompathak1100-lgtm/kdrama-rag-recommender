@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>RAG by Om</title>
+    </head>
+    <body>
+        <h1>RAG BY OM</h1>
+        
+        <input type="text" id="userInput" placeholder="Type something here...">
+        <button onclick="displayText()">Submit</button>
+        
+        <div id="outputBox" style="margin-top: 15px; padding: 10px; border: 1px solid #ccc; width: 400px; min-height: 20px; white-space: pre-wrap;">
+            <!-- Output will appear here -->
+        </div>
+
+        <script>
+            async function displayText() {
+                const inputElement = document.getElementById("userInput");
+                const outputElement = document.getElementById("outputBox");
+                
+                // 1. Get the value from the input box
+                const promptText = inputElement.value;
+                
+                // Prevent empty requests
+                if (!promptText.trim()) {
+                    outputElement.innerText = "Please enter a prompt first.";
+                    return;
+                }
+
+                // 2. Show a loading state to the user
+                outputElement.innerText = "Thinking...";
+
+                try {
+                    // 3. Send the HTTP POST request to your server
+                    const response = await fetch("http://127.0.0.1:5000/api/query", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ question: promptText, file_path: "D:\\EDUCATION\\AI\\PRACTICE\\BY OM (RAG PIPELINE) V1\\data\\knowledge.txt" })
+                    });
+
+                    // 4. Parse the incoming JSON reply from the server
+                    const data = await response.json();
+
+                    // 5. Display the response in your output box
+                    // (Assuming your server returns an object like { response: "text" })
+                    outputElement.innerText = data.response || JSON.stringify(data);
+
+                } catch (error) {
+                    // Handle network errors (e.g., server is offline)
+                    console.error("Error:", error);
+                    outputElement.innerText = "Error connecting to the server. Make sure your Python backend is running.";
+                }
+            }
+        </script>
+    </body>
+</html>
