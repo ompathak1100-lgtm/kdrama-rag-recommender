@@ -13,7 +13,7 @@ def question_vector(question):
     question_vector = model.encode(question)
     return question_vector.reshape(1,-1)
 
-def find_similarity(quesition_vector,chunk_vector,text_chunks):
+def top_similar_chunks(quesition_vector,chunk_vector,text_chunks):
     similarity = cosine_similarity(quesition_vector,chunk_vector)
     similar_chunks = similarity.flatten()
     similarity_sorted = np.argsort(similar_chunks)
@@ -30,5 +30,5 @@ if __name__ == "__main__":
     chunk_vector = text_vector(text_chunks)
     question = "Name one romance kdrama I can watch."
     question_vectors = question_vector(question)
-    print(find_similarity(question_vectors,chunk_vector,text_chunks))
+    print(top_similar_chunks(question_vectors,chunk_vector,text_chunks))
 

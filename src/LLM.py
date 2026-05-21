@@ -2,7 +2,7 @@ from groq import Groq
 import dotenv
 import os
 from text_processor import text_loader,text_chunker
-from embedding import text_vector,question_vector,find_similarity
+from embedding import text_vector,question_vector,top_similar_chunks
 
 api_key = os.environ.get("GROQ_API_KEY")
 llm = Groq(api_key =api_key)
@@ -22,5 +22,5 @@ if __name__ == "__main__":
   chunk_vector = text_vector(text_chunks)
   question = "Name one romance kdrama I can watch."
   question_vectors = question_vector(question)
-  top_chunks = find_similarity(question_vectors,chunk_vector,text_chunks)
+  top_chunks = top_similar_chunks(question_vectors,chunk_vector,text_chunks)
   print(get_answers(question,top_chunks))
